@@ -137,17 +137,22 @@ func ConvertISO8601(isoStr string, isExtra bool) string {
 }
 
 func TrimVerticalWhiteSpace(input string) string {
-	//replace line break with \n
+	// replace line break with \n
 	lineBreakPattern := regexp.MustCompile(`[\v\f\r]`)
 	input = lineBreakPattern.ReplaceAllString(input, "\n")
 
-	//remove consecutive blank lines
-	re:=regexp.MustCompile(`\n{2,}`)
-	input = re.ReplaceAllString(input, "\n")
-
-	//remove leading and trailing whitespace
+	// remove consecutive blank lines
+	re := regexp.MustCompile(`\n{3,}`)
+	input = re.ReplaceAllString(input, "\n\n")
+/*
+	// remove leading and trailing whitespace
 	input = strings.TrimSpace(input)
 
-	return input
+	// add one blank line between the text
+	input = strings.Join(strings.Split(input, "\n"), "\n\n")
 
+	// add blank lines between the printed results
+	input = strings.ReplaceAll(input, "\n", "\n\n")
+*/
+	return input
 }
